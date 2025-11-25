@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ELITE DEALS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset & Base */
+*{box-sizing:border-box;margin:0;padding:0}
+body, html{height:100%;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(135deg,#8f5eff,#5bbdff,#7cffd3);background-size:300% 300%;animation:bgMove 15s ease infinite;color:#fff;transition:all .4s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;}
+body.light-mode{background:linear-gradient(135deg,#f0f0f0,#cce7ff,#b0ffd3);color:#111;}
+@keyframes bgMove{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+
+/* Header */
+.header{width:90%;max-width:400px;display:flex;flex-direction:column;align-items:center;margin-bottom:20px}
+.header .logo{font-weight:700;font-size:24px;position:relative;overflow:hidden;margin-bottom:6px}
+.header .logo::after{content:'';position:absolute;left:-120%;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:skewX(-20deg);animation:logoShine 3.2s linear infinite}
+@keyframes logoShine{0%{left:-120%}100%{left:220%}}
+.header .slogan{font-size:14px;opacity:.85;text-align:center}
+
+/* Card */
+.card{width:340px;padding:30px;border-radius:32px;backdrop-filter:blur(12px);background:rgba(255,255,255,0.06);display:flex;flex-direction:column;align-items:center;gap:20px;transition:transform .3s ease,box-shadow .3s ease;}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 25px rgba(0,0,0,0.3)}
+
+/* QR */
+#qrBox{width:180px;height:180px;border-radius:50%;border:4px solid violet;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;animation:qrPulse 3s infinite}
+#qrBox img, #qrBox canvas{width:100%;height:100%;border-radius:50%}
+@keyframes qrPulse{0%{box-shadow:0 0 10px violet}50%{box-shadow:0 0 25px violet}100%{box-shadow:0 0 10px violet}}
+
+/* Instagram Button */
+.instagram-btn{padding:10px 20px;border-radius:25px;border:none;background:rgba(255,255,255,0.1);color:#fff;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;margin-top:10px;}
+.instagram-btn:hover{transform:scale(1.05);box-shadow:0 8px 20px rgba(255,255,255,0.3);}
+.instagram-btn::after{content:'';position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none;background:radial-gradient(circle,#fff 10%,transparent 10.01%) center/10% 10%;opacity:0;transition:opacity .3s;}
+.instagram-btn:active::after{opacity:.3;}
+
+/* Copy Link Button */
+.copy-btn{padding:6px 14px;border-radius:20px;border:none;background:rgba(255,255,255,0.15);color:#fff;cursor:pointer;transition:transform .2s;margin-top:10px;}
+.copy-btn:hover{transform:scale(1.05);box-shadow:0 5px 15px rgba(255,255,255,0.3)}
+
+/* Text Animation */
+.fade-slide{opacity:0;transform:translateY(20px);animation:fadeSlide 1s forwards;}
+@keyframes fadeSlide{to{opacity:1;transform:translateY(0)}}
+
+/* Loading */
+#loading{position:fixed;top:0;left:0;width:100%;height:100%;background:#0f0f17;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;z-index:9999;}
+
+/* Scroll Indicator */
+#scrollBar{position:fixed;top:0;left:0;height:4px;background:violet;width:0%;z-index:10000;transition:width .25s ease}
+
+/* Footer */
+.footer{margin-top:20px;font-size:12px;opacity:.7;transition:all .3s ease}
+.footer:hover{opacity:1;text-shadow:0 0 5px violet}
+
+/* Mode Switch Button */
+.mode-switch{position:fixed;top:20px;right:20px;padding:8px 14px;border-radius:20px;border:none;background:rgba(255,255,255,0.15);color:#fff;cursor:pointer;transition:all .3s;}
+.mode-switch:hover{background:rgba(255,255,255,0.25);}
+</style>
+</head>
+<body>
+
+<div id="loading">Loading...</div>
+<div id="scrollBar"></div>
+<button class="mode-switch" onclick="toggleMode()">🌙 / ☀️</button>
+
+<div id="mainContent" style="display:none;flex-direction:column;align-items:center;">
+
+<div class="header fade-slide">
+  <div class="logo">ELITE DEALS</div>
+  <div class="slogan">TURN YOUR IDEAS INTO DEALS</div>
+</div>
+
+<div class="card fade-slide">
+  <div id="qrBox"></div>
+  <button class="instagram-btn" onclick="window.open('https://www.instagram.com/anas__.elk?igsh=MjF3dWpsM2xlZHdh','_blank')">Instagram</button>
+  <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+</div>
+
+<div class="footer fade-slide">© 2025 ELITE DEALS — All Rights Reserved</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Loading Page 1.5s
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loading').style.display='none';
+    document.getElementById('mainContent').style.display='flex';
+  },1500);
+});
+
+// QR Generation
+new QRCode(document.getElementById('qrBox'),{
+  text:'https://www.instagram.com/anas__.elk?igsh=MjF3dWpsM2xlZHdh',
+  width:180,
+  height:180,
+  colorDark:'#000000',
+  colorLight:'#ffffff',
+  correctLevel:QRCode.CorrectLevel.H
+});
+
+// Copy Link Function
+function copyLink(){
+  navigator.clipboard.writeText('https://www.instagram.com/anas__.elk?igsh=MjF3dWpsM2xlZHdh');
+  alert('Link Copied!');
+}
+
+// Scroll Indicator
+window.addEventListener('scroll',()=>{
+  let scrolled=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('scrollBar').style.width=scrolled+'%';
+});
+
+// Dark / Light Mode Switch
+function toggleMode(){
+  document.body.classList.toggle('light-mode');
+}
+</script>
+</body>
+</html>
